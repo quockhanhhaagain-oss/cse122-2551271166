@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 5 - Công ty Hoa tươi Nhân Ái</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+    main {
+      width: 100%;
+      max-width: 820px;
+    }
+    header h1 {
+      color: #C2185B;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .container-2-cot {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .cot-trai img {
+      width: 210px;
+      border-radius: 8px;
+      display: block;
+    }
+    .cot-phai {
+      flex: 1;
+    }
+    h2 {
+      background-color: #FFC0CB;
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 18px;
+      margin: 0 0 10px 0;
+    }
+    ul {
+      margin: 0 0 20px 0;
+      line-height: 1.7;
+    }
+    .ds-vuong { list-style-type: square; }
+    .ds-tron { list-style-type: circle; }
+    footer {
+      text-align: center;
+      margin-top: 16px;
+    }
+    footer a {
+      color: #0000EE;
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .container-2-cot { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Công ty Hoa tươi Nhân Ái</h1>
+    </header>
+    <section class="container-2-cot">
+      <div class="cot-trai">
+        <img src="Anh/Bai05/Rose.gif" alt="Hoa hồng">
+      </div>
+      <div class="cot-phai">
+        <h2>1. Giới thiệu</h2>
+        <ul class="ds-vuong">
+          <li>Thành lập ngày 25/05/2007</li>
+          <li>Chuyên cung cấp các loại hoa tươi</li>
+          <li>Có trên 20 cửa hàng bán lẻ tại TP.HCM</li>
+          <li>Nhận kết giỏ hoa theo yêu cầu của khách hàng</li>
+        </ul>
+        <h2>2. Liên hệ</h2>
+        <ul class="ds-tron">
+          <li>Điện thoại: 84-08-8351056</li>
+          <li>Địa chỉ: 227 Nguyễn Văn Cừ, Quận 5, TP.HCM</li>
+        </ul>
+        <footer>
+          <a href="#">© Copyright: Công ty Hoa tươi Nhân Ái</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

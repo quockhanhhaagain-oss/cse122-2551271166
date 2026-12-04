@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 11 - Thư viện ảnh Việt Nam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 32px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    main {
+      width: 100%;
+      max-width: 1050px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    header p {
+      color: #94a3b8;
+      margin: 0;
+      font-size: 14px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    figure {
+      margin: 0;
+      background-color: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    figure img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    figcaption {
+      padding: 12px 14px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    @media (max-width: 800px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Thư viện ảnh Việt Nam</h1>
+      <p>Bộ sưu tập 6 danh thắng tiêu biểu — minh hoạ thẻ figure / figcaption.</p>
+    </header>
+    <section class="gallery">
+      <figure>
+        <img src="Anh/Bai11/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long">
+        <figcaption>Hình 1. Vịnh Hạ Long</figcaption>
+      </figure>
+      <figure>
+        <img src="Anh/Bai11/2-son-doong.jpg" alt="Hang Sơn Đoòng">
+        <figcaption>Hình 2. Hang Sơn Đoòng</figcaption>
+      </figure>
+      <figure>
+        <img src="Anh/Bai11/3-thac-ban-gioc.jpg" alt="Thác Bản Giốc">
+        <figcaption>Hình 3. Thác Bản Giốc</figcaption>
+      </figure>
+      <figure>
+        <img src="Anh/Bai11/4-fansipan.jpg" alt="Fansipan">
+        <figcaption>Hình 4. Fansipan</figcaption>
+      </figure>
+      <figure>
+        <img src="Anh/Bai11/5-mekong.jpg" alt="Đồng bằng sông Cửu Long">
+        <figcaption>Hình 5. Đồng bằng sông Cửu Long</figcaption>
+      </figure>
+      <figure>
+        <img src="Anh/Bai11/6-phong-nha.jpg" alt="Động Phong Nha">
+        <figcaption>Hình 6. Động Phong Nha</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
