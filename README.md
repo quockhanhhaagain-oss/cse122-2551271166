@@ -6,4 +6,4 @@
 ---
 
 ## Danh sách phát Video báo cáo (YouTube)
-* **Bài thực hành Quá trình (`CSE122_BTQT_2551271166`):** [https://www.youtube.com/playlist?list=PLIKL89oLoLLI]
+* **Bài thực hành Quá trình (`CSE122_BTQT_2551271166`):** https://www.youtube.com/playlist?list=PLIKL89oLoLLI
