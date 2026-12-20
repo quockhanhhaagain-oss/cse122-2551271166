@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 24px 40px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 24px;
+  line-height: 1.55;
+  color: #1a1a1a;
+  background-color: #faf8f2;
+}
+
+.post {
+  width: 100%;
+  max-width: 1252px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề bài viết */
+.post__header {
+  margin-bottom: 14px;
+}
+
+.post__title {
+  margin: 0;
+  color: #E65100;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.post__subtitle {
+  margin: 4px 0 0;
+  color: #E65100;
+  font-size: clamp(22px, 2.4vw, 29px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Khu vực chữ + ảnh nổi bên phải */
+.post__top {
+  max-width: 1024px;
+  margin-bottom: 30px;
+}
+
+.post__top::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.post__image {
+  float: right;
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  margin: 18px 0 14px 24px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(46, 125, 50, 0.18);
+}
+
+.post__lead,
+.post__text {
+  max-width: 842px;
+  margin: 0 0 22px;
+  text-align: left;
+}
+
+.post__text {
+  margin-bottom: 0;
+}
+
+/* Chữ cái đầu đoạn văn (drop cap) màu cam */
+.post__lead::first-letter {
+  float: left;
+  margin: 7px 10px 0 0;
+  color: #E65100;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 0.78;
+}
+
+/* Khối Hương vị miền Nam */
+.flavor {
+  padding: 20px 32px 26px;
+  border: 3px solid #2E7D32;
+  border-radius: 10px;
+  background-color: #f4fbf4;
+}
+
+.flavor__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #2E7D32;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.flavor__icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: auto;
+}
+
+.flavor__list {
+  margin: 0;
+  padding-left: 30px;
+  columns: 2;
+  column-gap: 90px;
+}
+
+.flavor__list li {
+  margin-bottom: 8px;
+  break-inside: avoid;
+  color: #111111;
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.5;
+}
+
+.flavor__list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  body {
+    padding: 18px 18px 32px;
+    font-size: 19px;
+  }
+
+  .post__top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post__image {
+    float: none;
+    order: -1;
+    width: min(260px, 100%);
+    margin: 4px auto 18px;
+  }
+
+  .post__lead,
+  .post__text {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 14px 14px 26px;
+    font-size: 17px;
+  }
+
+  .post__lead::first-letter {
+    font-size: 68px;
+    margin: 5px 8px 0 0;
+  }
+
+  .flavor {
+    padding: 16px 18px 20px;
+  }
+
+  .flavor__list {
+    columns: 1;
+    padding-left: 24px;
+  }
+}

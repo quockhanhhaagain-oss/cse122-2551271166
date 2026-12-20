@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: #f4f7fb;
+  background-image: url("../images/Nen.gif");
+  background-repeat: repeat;
+}
+
+.calendar-card {
+  width: 100%;
+  max-width: 1252px;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 56px 60px 52px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Ô lịch */
+.calendar {
+  border: 1px solid #cccccc;
+  border-radius: 14px;
+  padding: 24px 16px 30px;
+  text-align: center;
+  background-color: #ffffff;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.calendar p {
+  margin: 0;
+}
+
+.calendar__year {
+  color: #C62828;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.calendar__month {
+  color: #1565C0;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.calendar__day {
+  color: #C62828;
+  font-size: 124px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 2px;
+}
+
+.calendar__weekday {
+  color: #1565C0;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Lời chào theo buổi */
+.greeting {
+  margin: 30px 0 28px;
+  text-align: center;
+  color: #C62828;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Form nhập ngày / tháng / năm */
+.date-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 22px 44px;
+  padding: 28px 36px;
+  border: 4px solid #1565C0;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.date-form__field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 184px;
+  min-width: 0;
+}
+
+.date-form__field label {
+  color: #111827;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.date-form__field input {
+  width: 100%;
+  height: 58px;
+  padding: 6px 10px;
+  border: 1px solid #b8b8b8;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 30px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.date-form__field input:focus {
+  border-color: #1565C0;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18);
+}
+
+/* Ẩn mũi tên tăng/giảm của ô số cho gọn */
+.date-form__field input::-webkit-outer-spin-button,
+.date-form__field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.date-form__field input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.date-form__button {
+  flex: 0 0 auto;
+  width: 162px;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #64748b;
+  color: #ffffff;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.date-form__button:hover {
+  background-color: #475569;
+}
+
+.date-form__button:active {
+  transform: translateY(1px);
+}
+
+.date-form__button:focus-visible {
+  outline: 3px solid rgba(21, 101, 192, 0.45);
+  outline-offset: 2px;
+}
+
+.form-message {
+  margin: 16px 0 0;
+  text-align: center;
+  color: #C62828;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .calendar-card {
+    padding: 26px 20px 24px;
+    border-radius: 16px;
+  }
+
+  .calendar {
+    padding: 18px 12px 20px;
+  }
+
+  .calendar__year {
+    font-size: 22px;
+  }
+
+  .calendar__month {
+    font-size: 32px;
+  }
+
+  .calendar__day {
+    font-size: 78px;
+  }
+
+  .calendar__weekday {
+    font-size: 30px;
+  }
+
+  .greeting {
+    font-size: 28px;
+    margin: 20px 0 18px;
+  }
+
+  .date-form {
+    padding: 18px 14px;
+    gap: 14px;
+    border-width: 3px;
+  }
+
+  .date-form__field {
+    flex: 1 1 100px;
+    max-width: 180px;
+  }
+
+  .date-form__field label {
+    font-size: 20px;
+  }
+
+  .date-form__field input {
+    height: 46px;
+    font-size: 21px;
+  }
+
+  .date-form__button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 20px;
+  }
+}

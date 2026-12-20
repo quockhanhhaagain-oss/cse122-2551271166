@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 22 - Chế độ Tối / Sáng</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="toi">
+  <main class="page">
+    <header class="page__header">
+      <h1 class="page__title">Chế độ Tối / Sáng</h1>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        role="switch"
+        aria-checked="true"
+        aria-label="Chuyển sang chế độ sáng"
+      >
+        <span class="theme-toggle__knob" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section class="cards" aria-label="Thông tin về chế độ Tối / Sáng">
+      <article class="info-card">
+        <h2 class="info-card__title">Biến CSS (CSS Variables)</h2>
+        <p class="info-card__text">
+          Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.toi</code>.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2 class="info-card__title">Chuyển đổi bằng JavaScript</h2>
+        <p class="info-card__text">
+          Nút gạt thêm/bỏ class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần tự đổi màu.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2 class="info-card__title">Chuyển màu mượt</h2>
+        <p class="info-card__text">
+          Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.
+        </p>
+      </article>
+    </section>
+
+    <footer class="page__footer">
+      <p class="theme-status" id="theme-status" aria-live="polite">Đây là giao diện ở chế độ TỐI (đang bật).</p>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

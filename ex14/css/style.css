@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --green-dark: #2E7D32;
+  --green-text: #1b5e20;
+  --yellow: #FFEB3B;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: #f8faf8;
+  color: #1f2937;
+}
+
+/* Dải tiêu đề */
+.banner {
+  background-color: var(--green-dark);
+  padding: 16px 16px;
+  text-align: center;
+}
+
+.banner__title {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Đoạn dẫn nhập */
+.intro {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 42px 32px;
+}
+
+.intro__text {
+  max-width: 1240px;
+  margin: 0 auto;
+  color: var(--green-text);
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Lưới 6 kỳ quan */
+.page {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 16px 30px 40px;
+}
+
+.wonders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 26px;
+  padding-bottom: 16px;
+}
+
+.wonder {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wonder:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Ảnh chữ so le: các khối chẵn lệch xuống nhẹ trên màn hình rộng */
+@media (min-width: 960px) {
+  .wonder:nth-child(even) {
+    transform: translateY(16px);
+  }
+
+  .wonder:nth-child(even):hover {
+    transform: translateY(12px);
+  }
+}
+
+.wonder__img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 4px solid var(--green-dark);
+}
+
+.wonder__body {
+  padding: 16px 18px 20px;
+}
+
+.wonder__title {
+  margin: 0 0 10px;
+  color: var(--green-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.wonder__number {
+  color: var(--green-text);
+}
+
+.wonder__desc {
+  margin: 0;
+  color: #1f2937;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 959px) {
+  .wonders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding: 20px 18px;
+  }
+
+  .page {
+    padding: 16px 16px 28px;
+  }
+
+  .wonders {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 0;
+  }
+
+  .wonder__img {
+    height: 190px;
+  }
+}

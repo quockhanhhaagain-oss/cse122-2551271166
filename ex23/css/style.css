@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 22px 52px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: #eef2f7;
+  color: #0f172a;
+}
+
+.gallery-page {
+  width: 100%;
+  max-width: 1256px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề và mô tả */
+.gallery-header {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.gallery-title {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.gallery-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: clamp(15px, 1.6vw, 20px);
+  line-height: 1.45;
+}
+
+/* Lưới 3 cột */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.gallery__item {
+  position: relative;
+  margin: 0;
+  height: 224px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #1e293b;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  outline: none;
+}
+
+.gallery__item:focus-visible {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #2563eb, 0 8px 20px rgba(15, 23, 42, 0.2);
+}
+
+.gallery__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  will-change: transform;
+}
+
+/* Lớp phủ gradient đen mờ + tên địa danh */
+.gallery__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 42px 18px 14px;
+  color: #ffffff;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.42) 48%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: background-color 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+/* Hiệu ứng hover: ảnh phóng to, lớp phủ đậm và rõ hơn */
+.gallery__item:hover .gallery__img,
+.gallery__item:focus-visible .gallery__img,
+.gallery__item:active .gallery__img,
+.gallery__item.is-active .gallery__img {
+  transform: scale(1.12);
+}
+
+.gallery__item:hover .gallery__caption,
+.gallery__item:focus-visible .gallery__caption,
+.gallery__item:active .gallery__caption,
+.gallery__item.is-active .gallery__caption {
+  transform: translateY(-2px);
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.55) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gallery__item {
+    height: 210px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 22px 14px 34px;
+  }
+
+  .gallery-header {
+    margin-bottom: 20px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .gallery__item {
+    height: 220px;
+  }
+}

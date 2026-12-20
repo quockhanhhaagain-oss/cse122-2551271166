@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 24 - Bảng giá khoá học</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="pricing-page">
+    <header class="pricing-header">
+      <h1 class="pricing-title">Bảng giá khoá học</h1>
+      <p class="pricing-subtitle">Chọn gói phù hợp — hiệu ứng chuyển động và làm nổi bật gói phổ biến.</p>
+    </header>
+
+    <section class="plans" aria-label="Các gói khoá học">
+      <article class="plan">
+        <span class="plan__badge">Cơ bản</span>
+        <h2 class="plan__name">Starter</h2>
+        <p class="plan__price">
+          <span class="plan__amount">0</span>
+          <span class="plan__unit">đ</span>
+        </p>
+        <ul class="plan__features">
+          <li>12 bài HTML/CSS</li>
+          <li>Video hướng dẫn</li>
+          <li>Hỗ trợ qua email</li>
+        </ul>
+        <button type="button" class="plan__button" data-plan="Starter">Bắt đầu</button>
+      </article>
+
+      <article class="plan plan--hot hot">
+        <span class="plan__badge">Phổ biến nhất</span>
+        <h2 class="plan__name">Pro</h2>
+        <p class="plan__price">
+          <span class="plan__amount">499</span>
+          <span class="plan__unit">k/tháng</span>
+        </p>
+        <ul class="plan__features">
+          <li>30 bài HTML/CSS/JS</li>
+          <li>Bootstrap 5</li>
+          <li>Chấm bài + phản hồi</li>
+          <li>Hỗ trợ 1-1</li>
+        </ul>
+        <button type="button" class="plan__button" data-plan="Pro">Đăng ký ngay</button>
+      </article>
+
+      <article class="plan">
+        <span class="plan__badge">Nâng cao</span>
+        <h2 class="plan__name">Team</h2>
+        <p class="plan__price">
+          <span class="plan__amount">1.2</span>
+          <span class="plan__unit">tr/tháng</span>
+        </p>
+        <ul class="plan__features">
+          <li>Mọi quyền lợi gói Pro</li>
+          <li>Dự án nhóm</li>
+          <li>Mentor riêng</li>
+        </ul>
+        <button type="button" class="plan__button" data-plan="Team">Liên hệ</button>
+      </article>
+    </section>
+
+    <p class="plans-status" id="plans-status" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

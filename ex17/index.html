@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 17 - Kiểm tra biểu mẫu bằng JavaScript</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="register-card">
+    <h1 class="register-title">Đăng ký tài khoản</h1>
+    <p class="register-subtitle">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+    <form class="register-form" id="register-form" novalidate>
+      <div class="field" data-field="fullname">
+        <label class="field__label" for="fullname">Họ và tên</label>
+        <input
+          class="field__input"
+          type="text"
+          id="fullname"
+          name="fullname"
+          placeholder="Nguyễn Văn An"
+          autocomplete="name"
+          aria-describedby="fullname-message"
+        >
+        <p class="field__message" id="fullname-message" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-field="email">
+        <label class="field__label" for="email">Email</label>
+        <input
+          class="field__input"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="an.nv@example.com"
+          autocomplete="email"
+          inputmode="email"
+          aria-describedby="email-message"
+        >
+        <p class="field__message" id="email-message" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-field="password">
+        <label class="field__label" for="password">Mật khẩu</label>
+        <input
+          class="field__input"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Tối thiểu 6 ký tự"
+          autocomplete="new-password"
+          aria-describedby="password-message"
+        >
+        <p class="field__message" id="password-message" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-field="confirm">
+        <label class="field__label" for="confirm">Xác nhận mật khẩu</label>
+        <input
+          class="field__input"
+          type="password"
+          id="confirm"
+          name="confirm"
+          placeholder="Nhập lại mật khẩu"
+          autocomplete="new-password"
+          aria-describedby="confirm-message"
+        >
+        <p class="field__message" id="confirm-message" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="register-button">Đăng ký</button>
+
+      <p class="form-success" id="form-success" role="status" hidden></p>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

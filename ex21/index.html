@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 21 - Bố cục trang 4 vùng</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="banner">
+    <img class="banner__logo" src="images/LogoTT.gif" alt="Logo Trung Tâm Tin học" width="96" height="96">
+    <h1 class="banner__title">Hệ thống bài tập Lập trình Web</h1>
+  </header>
+
+  <div class="layout">
+    <nav class="side-menu" aria-label="Menu nội dung">
+      <ul class="side-menu__list">
+        <li><a class="side-menu__link" href="#bai-tap">Ngôn ngữ HTML</a></li>
+        <li><a class="side-menu__link" href="#bai-tap">Ngôn ngữ JavaScript</a></li>
+        <li><a class="side-menu__link" href="#bai-tap">Các đối tượng trong JavaScript</a></li>
+        <li><a class="side-menu__link" href="#bai-tap">CSS và bố cục hiện đại</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content" id="bai-tap">
+      <h2 class="main-content__title">Bài tập HTML cơ bản</h2>
+
+      <ul class="sub-menu" aria-label="Bài tập con">
+        <li>Đảo chuỗi</li>
+        <li>Phân tích chuỗi</li>
+        <li>Tìm và thay thế</li>
+      </ul>
+
+      <section class="guide-box" aria-label="Nội dung cần thiết kế">
+        <p class="guide-box__lead">Thiết kế trang web có nội dung như sau:</p>
+        <div class="guide-box__center">
+          <p>Trung Tâm Tin học – ĐH KHTN</p>
+          <p>Chào mừng các bạn đến với ngôn ngữ HTML</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ads" aria-label="Cột quảng cáo">
+      <a class="ads__item" href="#bai-tap" aria-label="Quảng cáo 1">
+        <img src="images/Qcao01.gif" alt="Quảng cáo 1" width="130" height="180">
+      </a>
+      <a class="ads__item" href="#bai-tap" aria-label="Quảng cáo 2">
+        <img src="images/Qcao02.gif" alt="Quảng cáo 2" width="136" height="210">
+      </a>
+    </aside>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
