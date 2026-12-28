@@ -1,14 +1,18 @@
 :root {
   --bs-primary-bg: var(--bs-blue-600);
-  --sidebar-width: 230px;
-  --progress-height: 6px;
+  --bs-success-bg: #007f43;
   --focus-color: var(--bs-blue-700);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bs-inverse-bg: var(--bs-gray-900);
+    --bs-fg-3: var(--bs-gray-400);
     --focus-color: var(--bs-blue-300);
+  }
+
+  .chapter-heading {
+    background-color: var(--bs-bg-body);
   }
 }
 
@@ -17,9 +21,17 @@ html {
   background-color: var(--bs-bg-1);
 }
 
+.skip-link:focus {
+  position: fixed;
+  inset: 0.75rem auto auto 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background-color: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+}
+
 .sidebar {
-  width: var(--sidebar-width);
-  flex: 0 0 var(--sidebar-width);
+  width: 230px;
 }
 
 .sidebar .nav-link {
@@ -42,11 +54,12 @@ html {
 }
 
 .progress {
-  --bs-progress-height: var(--progress-height);
+  --bs-progress-height: 6px;
+  margin-top: 0.5rem;
 }
 
 .chapter-heading {
-  color: var(--bs-gray-900);
+  color: var(--bs-fg-body);
 }
 
 .list-group-item {
@@ -62,10 +75,9 @@ html {
   outline-color: var(--bs-white);
 }
 
-@media (max-width: 47.999rem) {
+@media (width < 768px) {
   .sidebar {
     width: 100%;
-    flex-basis: 100%;
   }
 
   .dashboard-main {
@@ -76,10 +88,10 @@ html {
 
 @media (max-width: 30rem) {
   .dashboard-main {
-    padding: 1.25rem !important;
+    padding: 1.25rem;
   }
 
-  .dashboard-main > header h1 {
+  .dashboard-main > header h3 {
     font-size: clamp(1.35rem, 6vw, 1.75rem);
   }
 }
