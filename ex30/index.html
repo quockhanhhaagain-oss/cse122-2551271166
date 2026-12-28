@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 30 - Dashboard quản trị CSE.TLU với thống kê, tiến độ học tập, sidebar và danh sách chương học.">
+  <title>Bài 30 - CSE.TLU Admin Dashboard | Bootstrap 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-1">
+  <div class="container-fluid px-0">
+    <div class="row g-0 min-vh-100">
+      <aside class="sidebar bg-inverse fg-white p-5" aria-label="Thanh bên quản trị">
+        <p class="h5 fw-bold border-bottom pb-3 mb-0" id="admin-brand">CSE.TLU Admin</p>
+
+        <nav aria-label="Điều hướng quản trị">
+          <ul class="nav flex-column gap-1 mt-5">
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start active bg-primary fg-white rounded" href="#tong-quan" aria-current="page">Tổng quan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#students">Sinh viên</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#assignments">Bài tập</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#reports">Báo cáo</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="col dashboard-main p-7" id="tong-quan">
+        <header class="d-flex justify-content-between align-items-center mb-7 flex-wrap gap-5">
+          <h1 class="h3 fw-bold mb-0">Bảng điều khiển học phần Web</h1>
+          <button class="btn-solid theme-primary btn-sm" type="button" data-bs-toggle="dialog" data-bs-target="#addAssignment" aria-haspopup="dialog" aria-controls="addAssignment">+ Thêm bài tập</button>
+        </header>
+
+        <section class="row g-5 mb-7" aria-label="Chỉ số học phần">
+          <div class="md:col-3">
+            <article class="card shadow-sm border-0 h-100" id="students" aria-label="Sinh viên: 128">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Sinh viên</div>
+                <h2 class="h3 fw-bold fg-primary mb-5">128</h2>
+                <div class="progress" role="progressbar" aria-label="Tiến độ sinh viên" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-primary" style="width: 80%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="md:col-3">
+            <article class="card shadow-sm border-0 h-100" id="reports" aria-label="Đã nộp: 96">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Đã nộp</div>
+                <h2 class="h3 fw-bold fg-success mb-5">96</h2>
+                <div class="progress" role="progressbar" aria-label="Bài tập đã nộp" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-success" style="width: 75%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="md:col-3">
+            <article class="card shadow-sm border-0 h-100" aria-label="Chưa nộp: 32">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Chưa nộp</div>
+                <h2 class="h3 fw-bold fg-warning mb-5">32</h2>
+                <div class="progress" role="progressbar" aria-label="Bài tập chưa nộp" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-warning" style="width: 25%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="md:col-3">
+            <article class="card shadow-sm border-0 h-100" aria-label="Điểm trung bình: 7.8">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Điểm TB</div>
+                <h2 class="h3 fw-bold fg-danger mb-5">7.8</h2>
+                <div class="progress" role="progressbar" aria-label="Điểm trung bình trên thang 10" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-danger" style="width: 78%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card shadow-sm border-0" id="assignments" aria-labelledby="chapters-title">
+          <div class="card-header bg-white fw-bold chapter-heading">
+            <h2 class="h5 fw-bold mb-0" id="chapters-title">Tiến độ theo chương</h2>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 1: HTML5 Cơ bản</span>
+              <span class="badge theme-success">Hoàn thành 100%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 2: JavaScript DOM</span>
+              <span class="badge theme-primary">Đang học 85%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 3: CSS3 Hiện đại</span>
+              <span class="badge theme-info">Đang học 70%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 4: Bootstrap 6</span>
+              <span class="badge theme-warning">Mới mở 50%</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="addAssignment" aria-labelledby="add-assignment-title">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="add-assignment-title">Thêm bài tập</h2>
+      <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-0">Đây là bản minh họa giao diện quản trị. Bài tập mới chưa được lưu vào hệ thống.</p>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn-solid theme-secondary" type="button" data-bs-dismiss="dialog">Đóng</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    const links = [...document.querySelectorAll('.sidebar .nav-link')];
+
+    const updateActiveLink = () => {
+      const selected = links.find(link => link.hash === location.hash) ?? links[0];
+
+      links.forEach(link => {
+        const active = link === selected;
+        link.classList.toggle('active', active);
+        link.classList.toggle('bg-primary', active);
+        link.classList.toggle('rounded', active);
+        link.classList.toggle('fg-opacity-50', !active);
+
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    window.addEventListener('hashchange', updateActiveLink);
+    updateActiveLink();
+  </script>
+</body>
+</html>
