@@ -5,25 +5,17 @@
    ========================================================================== */
 
 :root {
-  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
-  --color-white: #ffffff;
-  --color-night-900: #0b1220;
-  --color-sky-300: #8bb9fe;
-  --color-sky-700: #0a58ca;
-
-  /* Token giao diện */
-  --explore-max-width: 900px;
-  --carousel-img-height: 360px;
-  --focus-ring-color: var(--color-sky-700);
-  --skip-bg: var(--color-night-900);
-  --skip-fg: var(--color-white);
-  --skip-outline: var(--color-sky-300);
+  --bs-primary-bg: var(--bs-blue-600);
+  --focus-ring-color: var(--bs-blue-700);
+  --skip-bg: var(--bs-gray-900);
+  --skip-fg: var(--bs-white);
+  --photo-ink: var(--bs-white);
+  --photo-shadow: var(--bs-black);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --focus-ring-color: var(--color-sky-300);
-    --skip-outline: var(--color-white);
+    --focus-ring-color: var(--bs-blue-300);
   }
 }
 
@@ -34,13 +26,27 @@ html {
 
 /* Khung nội dung gọn giữa màn hình trên desktop */
 .explore-container {
-  max-width: var(--explore-max-width);
+  max-width: 900px;
 }
 
 /* Ảnh trong carousel cao đồng nhất, cắt vừa khung */
 .carousel-item img {
-  height: var(--carousel-img-height);
+  height: 360px;
   object-fit: cover;
+}
+
+.carousel-overlay {
+  --bs-carousel-indicator-bg: var(--photo-ink);
+}
+
+.carousel-item .position-absolute {
+  width: max-content;
+  max-width: calc(100% - 7rem);
+  text-shadow: 0 1px 3px var(--photo-shadow);
+}
+
+.carousel-indicators {
+  filter: drop-shadow(0 1px 2px var(--photo-shadow));
 }
 
 /* Liên kết bỏ qua điều hướng, chỉ hiện khi được focus */
@@ -57,11 +63,24 @@ html {
   border-radius: 0.5rem;
 }
 
-.skip-link:focus-visible,
-main a:focus-visible,
-main button:focus-visible {
+:focus-visible {
   outline: 3px solid var(--focus-ring-color);
   outline-offset: 2px;
+}
+
+.carousel-inner:focus-visible {
+  outline-color: var(--photo-ink);
+  outline-offset: -4px;
+}
+
+@media (max-width: 24rem) {
+  h1 {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .nav-pills {
+    --bs-nav-link-padding-x: 0.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

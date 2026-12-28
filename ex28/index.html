@@ -16,28 +16,28 @@
   <main id="main-content" class="container explore-container py-7">
     <h1 class="text-center fg-primary fw-bold">Khám phá điểm đến</h1>
 
-    <div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow" aria-label="Trình chiếu các điểm đến nổi tiếng">
-      <div class="carousel-inner">
-        <div class="carousel-item active position-relative">
-          <img src="images/1-vinh-ha-long.jpg" class="d-block w-100" alt="Toàn cảnh Vịnh Hạ Long với những đảo đá vôi nhô lên giữa mặt nước xanh" width="1280" height="855" decoding="async">
+    <div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow" role="region" aria-label="Trình chiếu các điểm đến nổi tiếng">
+      <div class="carousel-inner" role="group" aria-label="Dùng phím mũi tên trái hoặc phải để chuyển ảnh" tabindex="0">
+        <div class="carousel-item active position-relative" role="group" aria-label="Ảnh 1 trong 3">
+          <img src="images/1-vinh-ha-long.jpg" class="d-block w-100" alt="Hàng dừa trên bãi cát nhìn ra vịnh Hạ Long" width="1280" height="855" decoding="async">
           <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
-            <h5>Vịnh Hạ Long</h5>
+            <h5 aria-level="2">Vịnh Hạ Long</h5>
             <p class="mb-0">Kỳ quan thiên nhiên thế giới</p>
           </div>
         </div>
 
-        <div class="carousel-item position-relative">
+        <div class="carousel-item position-relative" role="group" aria-label="Ảnh 2 trong 3">
           <img src="images/2-son-doong.jpg" class="d-block w-100" alt="Cửa hang Sơn Đoòng với vòm đá khổng lồ và thảm thực vật xanh bên trong" width="768" height="1024" decoding="async">
           <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
-            <h5>Hang Sơn Đoòng</h5>
+            <h5 aria-level="2">Hang Sơn Đoòng</h5>
             <p class="mb-0">Khám phá lòng đất kỳ vĩ</p>
           </div>
         </div>
 
-        <div class="carousel-item position-relative">
+        <div class="carousel-item position-relative" role="group" aria-label="Ảnh 3 trong 3">
           <img src="images/3-thac-ban-gioc.jpg" class="d-block w-100" alt="Thác Bản Giốc đổ xuống giữa núi rừng vùng biên giới phía Bắc" width="1280" height="960" decoding="async">
           <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
-            <h5>Thác Bản Giốc</h5>
+            <h5 aria-level="2">Thác Bản Giốc</h5>
             <p class="mb-0">Vẻ đẹp biên cương Việt Nam</p>
           </div>
         </div>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="d-flex justify-content-center mt-9">
-      <ul class="nav nav-pills" id="tourTabs" role="tablist">
+      <ul class="nav nav-pills" id="tourTabs" role="tablist" aria-label="Thông tin hành trình">
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="tab-gioi-thieu" data-bs-toggle="tab" data-bs-target="#t1" type="button" role="tab" aria-controls="t1" aria-selected="true">Giới thiệu</button>
         </li>
@@ -88,5 +88,12 @@
       </div>
     </div>
   </main>
+
+  <script type="module">
+    import { Carousel } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+    // Đồng bộ chỉ mục ngay từ lần vuốt hoặc nhấn phím đầu tiên.
+    Carousel.getOrCreateInstance(document.querySelector('#trinh'));
+  </script>
 </body>
 </html>
