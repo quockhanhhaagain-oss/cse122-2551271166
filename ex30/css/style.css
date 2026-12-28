@@ -1,0 +1,96 @@
+:root {
+  --bs-primary-bg: var(--bs-blue-600);
+  --sidebar-width: 230px;
+  --progress-height: 6px;
+  --focus-color: var(--bs-blue-700);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bs-inverse-bg: var(--bs-gray-900);
+    --focus-color: var(--bs-blue-300);
+  }
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--bs-bg-1);
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+}
+
+.sidebar .nav-link {
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link:focus-visible {
+  color: var(--bs-white);
+  background-color: color-mix(in oklch, var(--bs-white) 12%, var(--bs-gray-900));
+}
+
+.sidebar .nav-link.active {
+  color: var(--bs-white);
+  background-color: var(--bs-primary-bg);
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.progress {
+  --bs-progress-height: var(--progress-height);
+}
+
+.chapter-heading {
+  color: var(--bs-gray-900);
+}
+
+.list-group-item {
+  column-gap: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--bs-white);
+}
+
+@media (max-width: 47.999rem) {
+  .sidebar {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .dashboard-main {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 30rem) {
+  .dashboard-main {
+    padding: 1.25rem !important;
+  }
+
+  .dashboard-main > header h1 {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
