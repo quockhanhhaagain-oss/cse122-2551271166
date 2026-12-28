@@ -17,13 +17,13 @@
     <nav class="navbar lg:navbar-expand bg-primary" data-bs-theme="dark" aria-label="Điều hướng chính">
       <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">CSE.TLU Travel</a>
-        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-label="Mở menu điều hướng">
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-haspopup="dialog" aria-label="Mở menu điều hướng">
           <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
 
         <dialog class="drawer drawer-end" id="menu" aria-labelledby="menu-title">
           <div class="drawer-header">
-            <h2 class="drawer-title h5" id="menu-title">Menu</h2>
+            <p class="drawer-title h5" id="menu-title">Menu</p>
             <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Đóng menu"></button>
           </div>
           <div class="drawer-body">
@@ -51,16 +51,16 @@
         <p class="fg-3 mb-0">Giao diện sử dụng Bootstrap Navbar và Grid 12 cột</p>
       </section>
 
-      <section id="diem-den" aria-labelledby="diem-den-title">
+      <section id="diem-den" aria-labelledby="diem-den-title" tabindex="-1">
         <h2 class="visually-hidden" id="diem-den-title">Điểm đến nổi bật</h2>
         <div class="row g-7">
           <div class="md:col-4">
             <article class="card h-100 shadow-sm">
-              <img src="images/1-vinh-ha-long.jpg" class="card-img-top" alt="Toàn cảnh Vịnh Hạ Long với những đảo đá vôi nhô lên giữa mặt nước xanh" width="1280" height="855" decoding="async">
+              <img src="images/1-vinh-ha-long.jpg" class="card-img-top" alt="Hàng dừa trên bãi cát nhìn ra vịnh Hạ Long" width="1280" height="855" decoding="async">
               <div class="card-body">
-                <h5 class="card-title" role="heading" aria-level="3">Vịnh Hạ Long</h5>
+                <h5 class="card-title" aria-level="3">Vịnh Hạ Long</h5>
                 <p class="card-text fg-3">Kỳ quan thiên nhiên thế giới với hàng nghìn đảo đá vôi.</p>
-                <a class="btn-outline theme-primary btn-sm align-self-start" href="#diem-den">Xem thêm</a>
+                <a class="btn-outline theme-primary btn-sm align-self-start mt-auto" href="https://vi.wikipedia.org/wiki/Vịnh_Hạ_Long" aria-label="Xem thêm về Vịnh Hạ Long">Xem thêm</a>
               </div>
             </article>
           </div>
@@ -69,20 +69,20 @@
             <article class="card h-100 shadow-sm">
               <img src="images/3-thac-ban-gioc.jpg" class="card-img-top" alt="Thác Bản Giốc đổ xuống giữa núi rừng vùng biên giới phía Bắc" width="1280" height="960" decoding="async">
               <div class="card-body">
-                <h5 class="card-title" role="heading" aria-level="3">Thác Bản Giốc</h5>
+                <h5 class="card-title" aria-level="3">Thác Bản Giốc</h5>
                 <p class="card-text fg-3">Thác nước hùng vĩ bậc nhất vùng biên giới phía Bắc.</p>
-                <a class="btn-outline theme-primary btn-sm align-self-start" href="#diem-den">Xem thêm</a>
+                <a class="btn-outline theme-primary btn-sm align-self-start mt-auto" href="https://vi.wikipedia.org/wiki/Thác_Bản_Giốc" aria-label="Xem thêm về Thác Bản Giốc">Xem thêm</a>
               </div>
             </article>
           </div>
 
           <div class="md:col-4">
             <article class="card h-100 shadow-sm">
-              <img src="images/4-fansipan.jpg" class="card-img-top" alt="Đỉnh Fansipan nhìn từ trên cao giữa biển mây Tây Bắc" width="1280" height="854" decoding="async">
+              <img src="images/4-fansipan.jpg" class="card-img-top" alt="Những dãy núi ẩn hiện giữa biển mây trên Fansipan" width="1280" height="854" decoding="async" loading="lazy">
               <div class="card-body">
-                <h5 class="card-title" role="heading" aria-level="3">Đỉnh Fansipan</h5>
+                <h5 class="card-title" aria-level="3">Đỉnh Fansipan</h5>
                 <p class="card-text fg-3">Nóc nhà Đông Dương giữa biển mây Tây Bắc.</p>
-                <a class="btn-outline theme-primary btn-sm align-self-start" href="#diem-den">Xem thêm</a>
+                <a class="btn-outline theme-primary btn-sm align-self-start mt-auto" href="https://vi.wikipedia.org/wiki/Phan_Xi_Păng" aria-label="Xem thêm về Đỉnh Fansipan">Xem thêm</a>
               </div>
             </article>
           </div>
@@ -91,8 +91,18 @@
     </div>
   </main>
 
-  <footer class="site-footer bg-black fg-white text-center py-5 mt-7" id="lien-he">
+  <footer class="site-footer bg-black fg-white text-center py-5 mt-7" id="lien-he" tabindex="-1">
     <p class="mb-0">© 2026 CSE.TLU - Bootstrap 6</p>
   </footer>
+
+  <script type="module">
+    // Đóng menu di động trước khi trình duyệt chuyển đến liên kết nội trang.
+    const menu = document.querySelector('#menu');
+    menu.addEventListener('click', event => {
+      if (menu.open && event.target.closest('a[href^="#"]')) {
+        menu.close();
+      }
+    });
+  </script>
 </body>
 </html>

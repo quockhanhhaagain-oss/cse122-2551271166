@@ -4,35 +4,35 @@
    ========================================================================== */
 
 :root {
-  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
-  --color-white: #ffffff;
-  --color-ink: #1f2937;
-  --color-sky-700: #0a58ca;
-  --color-sky-300: #8bb9fe;
-  --color-night-800: #111827;
-  --color-night-900: #0b1220;
-
-  /* Token giao diện */
-  --hero-bg: var(--color-white);
-  --hero-ink: var(--color-ink);
-  --focus-ring-color: var(--color-sky-700);
-  --skip-bg: var(--color-night-900);
-  --skip-fg: var(--color-white);
-  --skip-outline: var(--color-sky-300);
+  --bs-primary-bg: var(--bs-blue-600);
+  --hero-bg: var(--bs-white);
+  --focus-ring-color: var(--bs-blue-700);
+  --skip-bg: var(--bs-gray-900);
+  --skip-fg: var(--bs-white);
+  --skip-outline: var(--bs-blue-300);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --hero-bg: var(--color-night-800);
-    --hero-ink: var(--color-white);
-    --focus-ring-color: var(--color-sky-300);
-    --skip-outline: var(--color-white);
+    --hero-bg: var(--bs-bg-body);
+    --bs-fg-3: var(--bs-gray-400);
+    --focus-ring-color: var(--bs-blue-300);
   }
 }
 
 /* Nền trang phủ kín khung nhìn ngay cả khi nội dung ngắn hơn màn hình */
 html {
   background-color: var(--bs-bg-1);
+}
+
+.navbar {
+  --bs-navbar-color: var(--bs-white);
+  --bs-navbar-hover-color: var(--bs-white);
+}
+
+.navbar .nav-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 /* Ba ảnh trong thẻ luôn cao bằng nhau và được cắt vừa khung */
@@ -43,7 +43,6 @@ html {
 
 /* Khối Hero đổi nền theo chế độ màu để chữ luôn đủ tương phản */
 .hero-panel {
-  color: var(--hero-ink);
   background-color: var(--hero-bg);
 }
 
@@ -62,6 +61,11 @@ html {
 }
 
 .skip-link:focus-visible,
+.navbar :focus-visible {
+  outline: 3px solid var(--skip-outline);
+  outline-offset: 2px;
+}
+
 main a:focus-visible {
   outline: 3px solid var(--focus-ring-color);
   outline-offset: 2px;
