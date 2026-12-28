@@ -22,6 +22,12 @@
     --focus-ring-color: var(--color-sky-300);
     --skip-outline: var(--color-white);
   }
+
+  /* Bootstrap 6 alpha.2 đổi màu mũi tên select theo [data-bs-theme=dark];
+     khi hệ điều hành bật dark mode, dùng sẵn biến mũi tên sáng của Bootstrap. */
+  select.form-control {
+    background-image: var(--bs-control-select-bg-dark);
+  }
 }
 
 /* Nền trang phủ kín khung nhìn ngay cả khi nội dung ngắn hơn màn hình */
