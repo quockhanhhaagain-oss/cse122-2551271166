@@ -101,5 +101,42 @@
       </div>
     </section>
   </main>
+
+  <script type="module">
+    const pages = [...document.querySelectorAll('.pagination .page-item[id] > a')];
+    const previous = document.querySelector('#previous-page');
+    const next = document.querySelector('#next-page');
+
+    const setTarget = (link, page) => {
+      link.parentElement.classList.toggle('disabled', !page);
+      if (page) {
+        link.setAttribute('href', page.hash);
+        link.removeAttribute('aria-disabled');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      }
+    };
+
+    // Đề chỉ cung cấp một bảng mẫu. Các liên kết lưu trang đang chọn trong URL.
+    const updatePagination = () => {
+      const current = Math.max(0, pages.findIndex(page => page.hash === location.hash));
+
+      pages.forEach((page, index) => {
+        page.parentElement.classList.toggle('active', index === current);
+        if (index === current) {
+          page.setAttribute('aria-current', 'page');
+        } else {
+          page.removeAttribute('aria-current');
+        }
+      });
+
+      setTarget(previous, pages[current - 1]);
+      setTarget(next, pages[current + 1]);
+    };
+
+    window.addEventListener('hashchange', updatePagination);
+    updatePagination();
+  </script>
 </body>
 </html>
