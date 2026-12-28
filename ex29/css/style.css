@@ -1,4 +1,7 @@
 :root {
+  --bs-primary-bg: var(--bs-blue-600);
+  --bs-success-bg: #007f43;
+  --bs-link-color: var(--bs-primary-fg);
   --focus-color: var(--bs-blue-700);
   --skip-bg: var(--bs-bg-body);
   --skip-fg: var(--bs-fg-body);
@@ -35,6 +38,10 @@ html {
 }
 
 @media (max-width: 30rem) {
+  .badge-lg {
+    --bs-badge-padding-x: 0.625rem;
+  }
+
   .pagination {
     --bs-pagination-padding-x: 0.625rem;
   }
