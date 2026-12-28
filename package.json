@@ -1,0 +1,19 @@
+{
+  "name": "cse122-2551271166",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài tập thực hành CSE122 - HTML5, CSS3, JavaScript và Bootstrap 6",
+  "scripts": {
+    "serve": "npx --yes serve . -l 5500",
+    "start": "npm run serve"
+  },
+  "keywords": [
+    "cse122",
+    "html5",
+    "css3",
+    "javascript",
+    "bootstrap-6"
+  ],
+  "author": "Hà Quốc Khánh - 2551271166",
+  "license": "UNLICENSED"
+}
