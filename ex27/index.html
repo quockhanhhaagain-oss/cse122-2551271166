@@ -25,7 +25,10 @@
             <div class="card-body">
               <h5 class="card-title" aria-level="3">Hang Sơn Đoòng</h5>
               <p class="card-text fg-3">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
-              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md" data-title="Hang Sơn Đoòng" data-info="Hành trình 4 ngày 3 đêm khám phá hang động lớn nhất thế giới tại Vườn quốc gia Phong Nha - Kẻ Bàng. Giá tham khảo: 72.000.000đ/người, mỗi đoàn giới hạn 10 khách.">Chi tiết</button>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                      data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md"
+                      aria-label="Chi tiết về Hang Sơn Đoòng" data-title="Hang Sơn Đoòng"
+                      data-info="Khám phá hang Sơn Đoòng trong 4 ngày 3 đêm, khởi hành từ Phong Nha. Giá vé minh họa: 72.000.000đ/người.">Chi tiết</button>
             </div>
           </article>
         </div>
@@ -36,7 +39,10 @@
             <div class="card-body">
               <h5 class="card-title" aria-level="3">Đồng bằng sông Cửu Long</h5>
               <p class="card-text fg-3">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
-              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md" data-title="Đồng bằng sông Cửu Long" data-info="Tour 2 ngày 1 đêm ghé chợ nổi Cái Răng, vườn trái cây và làng nghề truyền thống. Giá tham khảo: 2.500.000đ/người, khởi hành hằng tuần từ Cần Thơ.">Chi tiết</button>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                      data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md"
+                      aria-label="Chi tiết về Đồng bằng sông Cửu Long" data-title="Đồng bằng sông Cửu Long"
+                      data-info="Ghé chợ nổi Cái Răng, vườn trái cây và làng nghề truyền thống trong 2 ngày 1 đêm. Giá vé minh họa: 2.500.000đ/người.">Chi tiết</button>
             </div>
           </article>
         </div>
@@ -47,7 +53,10 @@
             <div class="card-body">
               <h5 class="card-title" aria-level="3">Động Phong Nha</h5>
               <p class="card-text fg-3">Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.</p>
-              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md" data-title="Động Phong Nha" data-info="Tham quan động Phong Nha và ngắm cảnh sông Son bằng thuyền trong ngày. Giá tham khảo: 550.000đ/người, thời gian khoảng 3 giờ.">Chi tiết</button>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                      data-bs-toggle="dialog" data-bs-target="#md" aria-haspopup="dialog" aria-controls="md"
+                      aria-label="Chi tiết về Động Phong Nha" data-title="Động Phong Nha"
+                      data-info="Đi thuyền trên sông Son và tham quan động Phong Nha trong 3 giờ. Giá vé minh họa: 550.000đ/người.">Chi tiết</button>
             </div>
           </article>
         </div>
@@ -95,18 +104,13 @@
     const dialogTitle = document.querySelector('#mdTitle');
     const dialogBody = document.querySelector('#mdBody');
 
-    if (dialog && dialogTitle && dialogBody) {
-      dialog.addEventListener('show.bs.dialog', (event) => {
-        const trigger = event.relatedTarget;
+    dialog.addEventListener('show.bs.dialog', (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
 
-        if (!(trigger instanceof HTMLElement)) {
-          return;
-        }
-
-        dialogTitle.textContent = trigger.dataset.title ?? 'Chi tiết điểm đến';
-        dialogBody.textContent = trigger.dataset.info ?? '';
-      });
-    }
+      dialogTitle.textContent = trigger.dataset.title;
+      dialogBody.textContent = trigger.dataset.info;
+    });
   </script>
 </body>
 </html>

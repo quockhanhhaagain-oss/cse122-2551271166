@@ -4,24 +4,17 @@
    ========================================================================== */
 
 :root {
-  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
-  --color-white: #ffffff;
-  --color-night-900: #0b1220;
-  --color-sky-300: #8bb9fe;
-  --color-sky-700: #0a58ca;
-
-  /* Token giao diện */
-  --card-img-height: 175px;
-  --focus-ring-color: var(--color-sky-700);
-  --skip-bg: var(--color-night-900);
-  --skip-fg: var(--color-white);
-  --skip-outline: var(--color-sky-300);
+  --bs-danger-bg: #d91f3e;
+  --bs-primary-fg: light-dark(var(--bs-blue-700), var(--bs-blue-300));
+  --focus-ring-color: var(--bs-blue-700);
+  --skip-bg: var(--bs-gray-900);
+  --skip-fg: var(--bs-white);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --focus-ring-color: var(--color-sky-300);
-    --skip-outline: var(--color-white);
+    --focus-ring-color: var(--bs-blue-300);
+    --bs-fg-3: var(--bs-gray-400);
   }
 }
 
@@ -32,7 +25,7 @@ html {
 
 /* Ba ảnh điểm đến cao bằng nhau và được cắt vừa khung thẻ */
 .card-img-top {
-  height: var(--card-img-height);
+  height: 175px;
   object-fit: cover;
 }
 
@@ -50,13 +43,15 @@ html {
   border-radius: 0.5rem;
 }
 
-.skip-link:focus-visible,
-main a:focus-visible,
-main button:focus-visible,
-main summary:focus-visible,
-dialog button:focus-visible {
+:focus-visible {
   outline: 3px solid var(--focus-ring-color);
   outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  .dialog {
+    --bs-dialog-margin: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
