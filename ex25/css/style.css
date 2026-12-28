@@ -30,6 +30,11 @@
   }
 }
 
+/* Nền trang phủ kín khung nhìn ngay cả khi nội dung ngắn hơn màn hình */
+html {
+  background-color: var(--bs-bg-1);
+}
+
 /* Ba ảnh trong thẻ luôn cao bằng nhau và được cắt vừa khung */
 .card-img-top {
   height: 180px;
