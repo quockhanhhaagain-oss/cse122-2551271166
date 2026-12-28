@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Bài 27 - Danh lam thắng cảnh Việt Nam (Bootstrap 6.0.0-alpha.2)
+   Phần CSS riêng: ảnh thẻ đồng chiều cao, skip link, focus và dark mode.
+   ========================================================================== */
+
+:root {
+  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
+  --color-white: #ffffff;
+  --color-night-900: #0b1220;
+  --color-sky-300: #8bb9fe;
+  --color-sky-700: #0a58ca;
+
+  /* Token giao diện */
+  --card-img-height: 175px;
+  --focus-ring-color: var(--color-sky-700);
+  --skip-bg: var(--color-night-900);
+  --skip-fg: var(--color-white);
+  --skip-outline: var(--color-sky-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --focus-ring-color: var(--color-sky-300);
+    --skip-outline: var(--color-white);
+  }
+}
+
+/* Nền trang phủ kín khung nhìn ngay cả khi nội dung ngắn hơn màn hình */
+html {
+  background-color: var(--bs-bg-1);
+}
+
+/* Ba ảnh điểm đến cao bằng nhau và được cắt vừa khung thẻ */
+.card-img-top {
+  height: var(--card-img-height);
+  object-fit: cover;
+}
+
+/* Liên kết bỏ qua điều hướng, chỉ hiện khi được focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: var(--skip-fg);
+  text-decoration: none;
+  background-color: var(--skip-bg);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus-visible,
+main a:focus-visible,
+main button:focus-visible,
+main summary:focus-visible,
+dialog button:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
