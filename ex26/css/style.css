@@ -4,23 +4,16 @@
    ========================================================================== */
 
 :root {
-  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
-  --color-white: #ffffff;
-  --color-night-900: #0b1220;
-  --color-sky-300: #8bb9fe;
-  --color-sky-700: #0a58ca;
-
-  /* Token giao diện */
-  --focus-ring-color: var(--color-sky-700);
-  --skip-bg: var(--color-night-900);
-  --skip-fg: var(--color-white);
-  --skip-outline: var(--color-sky-300);
+  --bs-success-bg: #007f43;
+  --bs-success-fg: light-dark(var(--bs-green-700), var(--bs-green-400));
+  --focus-ring-color: var(--bs-blue-700);
+  --skip-bg: var(--bs-gray-900);
+  --skip-fg: var(--bs-white);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --focus-ring-color: var(--color-sky-300);
-    --skip-outline: var(--color-white);
+    --focus-ring-color: var(--bs-blue-300);
   }
 
   /* Bootstrap 6 alpha.2 đổi màu mũi tên select theo [data-bs-theme=dark];
@@ -54,12 +47,7 @@ html {
   border-radius: 0.5rem;
 }
 
-.skip-link:focus-visible,
-main a:focus-visible,
-main button:focus-visible,
-main input:focus-visible,
-main select:focus-visible,
-main textarea:focus-visible {
+:focus-visible {
   outline: 3px solid var(--focus-ring-color);
   outline-offset: 2px;
 }
@@ -67,6 +55,13 @@ main textarea:focus-visible {
 /* Thông báo kết quả dùng token theme-success của Bootstrap nên tự đổi theo dark mode */
 #ketQua {
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 30rem) {
+  .form-group .d-flex {
+    row-gap: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

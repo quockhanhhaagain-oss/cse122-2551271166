@@ -21,12 +21,12 @@
           <form id="frmClb" class="row g-5" data-bs-validate>
             <div class="md:col-6 form-field">
               <label class="form-label fw-semibold" for="hoTen">Họ và tên</label>
-              <input class="form-control" type="text" id="hoTen" name="hoTen" placeholder="Nguyễn Văn A" autocomplete="name" required>
+              <input class="form-control" type="text" id="hoTen" name="hoTen" placeholder="Nguyễn Văn A" autocomplete="name" pattern=".*\S.*" title="Vui lòng nhập họ và tên." required>
             </div>
 
             <div class="md:col-6 form-field">
               <label class="form-label fw-semibold" for="maSv">Mã sinh viên</label>
-              <input class="form-control" type="text" id="maSv" name="maSv" placeholder="2251172001" inputmode="numeric" autocomplete="off" required>
+              <input class="form-control" type="text" id="maSv" name="maSv" placeholder="2251172001" inputmode="numeric" autocomplete="off" pattern=".*\S.*" title="Vui lòng nhập mã sinh viên." required>
             </div>
 
             <div class="md:col-6 form-field">
@@ -84,6 +84,6 @@
     </section>
   </main>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

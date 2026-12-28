@@ -1,39 +1,13 @@
-/* ==========================================================================
-   Bài 26 - Xử lý đăng ký Câu lạc bộ Lập trình Web
-   Kiểm tra tính hợp lệ của biểu mẫu, hiển thị kết quả và xóa kết quả khi nhập lại.
-   ========================================================================== */
+// Bài 26: đăng ký tại trình duyệt, không gửi dữ liệu đến máy chủ.
 (() => {
   'use strict';
 
   const form = document.querySelector('#frmClb');
   const resultBox = document.querySelector('#ketQua');
 
-  if (!form || !resultBox) {
-    return;
-  }
-
-  const fields = {
-    hoTen: form.elements.hoTen,
-    maSv: form.elements.maSv,
-    lop: form.elements.lop,
-  };
-
-  const getSelectedSkill = () =>
-    form.querySelector('input[name="kn"]:checked')?.value ?? '';
-
   const hideResult = () => {
     resultBox.classList.add('d-none');
     resultBox.textContent = '';
-  };
-
-  const showResult = () => {
-    const hoTen = fields.hoTen.value.trim();
-    const maSv = fields.maSv.value.trim();
-    const lop = fields.lop.value;
-    const skill = getSelectedSkill();
-
-    resultBox.textContent = `Đăng ký thành công: ${hoTen} (${maSv} - ${lop}) | Kỹ năng: ${skill}`;
-    resultBox.classList.remove('d-none');
   };
 
   form.addEventListener('submit', (event) => {
@@ -45,15 +19,17 @@
       return;
     }
 
-    showResult();
+    const data = new FormData(form);
+    const hoTen = data.get('hoTen').trim();
+    const maSv = data.get('maSv').trim();
+    const lop = data.get('lop');
+    const kn = data.get('kn');
+
+    resultBox.textContent = `Đăng ký thành công: ${hoTen} (${maSv} - ${lop}) | Kỹ năng: ${kn}`;
+    resultBox.classList.remove('d-none');
   });
 
+  // Xóa kết quả cũ khi sửa thông tin hoặc khôi phục giá trị mặc định.
+  form.addEventListener('input', hideResult);
   form.addEventListener('reset', hideResult);
-
-  // Khi người dùng sửa lại thông tin sau lúc đăng ký thành công thì ẩn thông báo cũ
-  form.addEventListener('input', () => {
-    if (!resultBox.classList.contains('d-none')) {
-      hideResult();
-    }
-  });
 })();
