@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Bài 25 - Trang du lịch CSE.TLU Travel (Bootstrap 6.0.0-alpha.2)
+   Phần CSS riêng: ảnh thẻ đồng chiều cao, chế độ tối, tiếp cận và responsive.
+   ========================================================================== */
+
+:root {
+  /* Bảng màu gốc (mọi màu sắc trong tệp đều lấy từ các biến này) */
+  --color-white: #ffffff;
+  --color-ink: #1f2937;
+  --color-sky-700: #0a58ca;
+  --color-sky-300: #8bb9fe;
+  --color-night-800: #111827;
+  --color-night-900: #0b1220;
+
+  /* Token giao diện */
+  --hero-bg: var(--color-white);
+  --hero-ink: var(--color-ink);
+  --focus-ring-color: var(--color-sky-700);
+  --skip-bg: var(--color-night-900);
+  --skip-fg: var(--color-white);
+  --skip-outline: var(--color-sky-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hero-bg: var(--color-night-800);
+    --hero-ink: var(--color-white);
+    --focus-ring-color: var(--color-sky-300);
+    --skip-outline: var(--color-white);
+  }
+}
+
+/* Ba ảnh trong thẻ luôn cao bằng nhau và được cắt vừa khung */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Khối Hero đổi nền theo chế độ màu để chữ luôn đủ tương phản */
+.hero-panel {
+  color: var(--hero-ink);
+  background-color: var(--hero-bg);
+}
+
+/* Liên kết bỏ qua điều hướng, chỉ hiện khi được focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: var(--skip-fg);
+  text-decoration: none;
+  background-color: var(--skip-bg);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus-visible,
+main a:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .site-footer {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
