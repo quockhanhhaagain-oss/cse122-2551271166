@@ -4,7 +4,7 @@
   "private": true,
   "description": "Bài tập thực hành CSE122 - HTML5, CSS3, JavaScript và Bootstrap 6",
   "scripts": {
-    "serve": "npx --yes serve . -l 5500",
+    "serve": "npx --yes serve@14.2.8 . -l tcp://127.0.0.1:5500 --no-clipboard",
     "start": "npm run serve"
   },
   "keywords": [
