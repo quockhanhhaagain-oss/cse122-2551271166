@@ -1,5 +1,7 @@
 # CSE122 — Bài tập thực hành
 
+## Giới thiệu
+
 Kho bài tập môn CSE122 của sinh viên Hà Quốc Khánh. Mỗi bài được tổ chức trong thư mục riêng, mở bằng `index.html` và dùng đường dẫn tương đối đến CSS, JavaScript, cùng ảnh của bài.
 
 ## Thông tin sinh viên
@@ -48,7 +50,7 @@ Mỗi bài 25–30 có `index.html` và `css/style.css`; bài 25, 27, 28 có th�
    npm run serve
    ```
 
-3. Mở bài cần xem, ví dụ `http://127.0.0.1:5500/ex25/` hoặc `http://127.0.0.1:5500/ex29/`.
+3. Mở bài cần xem, ví dụ [bài 25](http://127.0.0.1:5500/ex25/) hoặc [bảng điều khiển bài 30](http://127.0.0.1:5500/ex30/).
 
 Lệnh `serve` sử dụng gói tĩnh `serve@14.2.8` qua `npx`, chỉ mở máy chủ trên `127.0.0.1:5500`. Lần chạy đầu cần kết nối mạng để tải gói; trình duyệt cũng cần mạng để lấy Bootstrap CSS/JS từ CDN.
 
@@ -59,7 +61,7 @@ Lệnh `serve` sử dụng gói tĩnh `serve@14.2.8` qua `npx`, chỉ mở máy 
 - **Bài 27:** Ba thẻ điểm đến mở Dialog có nội dung riêng; Accordion chỉ cho phép mở một mục tại một thời điểm. Thời lượng và giá trong Dialog là thông tin minh họa cho giao diện.
 - **Bài 28:** Carousel hỗ trợ nút, phím mũi tên và các chỉ mục; ba Tab đổi phần giới thiệu, lịch trình và chi phí.
 - **Bài 29:** Bảng có năm dòng dữ liệu mẫu và cuộn ngang riêng trên màn hình hẹp. Các liên kết phân trang cập nhật trang được chọn và trạng thái nút trước/sau; do chỉ có một trang dữ liệu mẫu, chúng chưa tải thêm danh sách sinh viên.
-- **Bài 30:** Dashboard có sidebar điều hướng, bốn thẻ chỉ số, progress bars và danh sách tiến độ chương. Nút thêm bài tập mở hộp thoại minh họa; dữ liệu không được lưu.
+- **Bài 30:** Chọn mục trên thanh bên để xem số sinh viên, tình hình nộp bài và tiến độ từng chương. Từ 768 px, bốn thẻ thống kê nằm trên cùng một hàng. Trên màn hình hẹp hơn, mỗi thẻ chiếm một hàng. Nút **+ Thêm bài tập** mở hộp thoại minh họa, không lưu dữ liệu.
 
 ## Ảnh giao diện
 
@@ -100,3 +102,7 @@ Lệnh `serve` sử dụng gói tĩnh `serve@14.2.8` qua `npx`, chỉ mở máy 
 | Desktop | Mobile |
 | --- | --- |
 | ![Bài 30 trên desktop](docs/screenshots/ex30-desktop.png) | ![Bài 30 trên mobile](docs/screenshots/ex30-mobile.png) |
+
+## Tác giả và liên hệ
+
+Hà Quốc Khánh · [GitHub @quockhanhhaagain-oss](https://github.com/quockhanhhaagain-oss)
