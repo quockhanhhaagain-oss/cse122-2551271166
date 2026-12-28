@@ -17,7 +17,7 @@ Kho bài tập môn CSE122 của sinh viên Hà Quốc Khánh. Mỗi bài đư�
 ## Công nghệ
 
 - HTML5 ngữ nghĩa, CSS3, JavaScript hiện đại.
-- Bootstrap `6.0.0-alpha.2` cho các bài 25–29; CSS và JavaScript được nạp từ jsDelivr, trong đó JavaScript dùng ES modules.
+- Bootstrap `6.0.0-alpha.2` cho các bài 25–30; CSS và JavaScript được nạp từ jsDelivr, trong đó JavaScript dùng ES modules.
 - Ảnh của mỗi bài nằm trong thư mục `images/` của bài đó; mã nguồn không cần cài thư viện npm.
 
 ## Cấu trúc thư mục
@@ -30,13 +30,14 @@ cse122-2551271166/
 ├── ex27/                  # Card, Dialog và Accordion
 ├── ex28/                  # Carousel và các Tab thông tin
 ├── ex29/                  # Bảng kết quả, Badge và phân trang
+├── ex30/                  # Admin Dashboard, KPI và tiến độ chương
 ├── docs/screenshots/      # Ảnh chụp giao diện desktop và mobile
 ├── .gitignore
 ├── package.json
 └── README.md
 ```
 
-Mỗi bài 25–29 có `index.html` và `css/style.css`; bài 25, 27, 28 có thêm `images/`, bài 26 có `js/script.js`. Bài 29 không cần ảnh hoặc tệp JavaScript riêng.
+Mỗi bài 25–30 có `index.html` và `css/style.css`; bài 25, 27, 28 có thêm `images/`, bài 26 có `js/script.js`. Bài 29 và 30 không cần ảnh hoặc tệp JavaScript riêng.
 
 ## Chạy trên máy
 
@@ -51,13 +52,14 @@ Mỗi bài 25–29 có `index.html` và `css/style.css`; bài 25, 27, 28 có th�
 
 Lệnh `serve` sử dụng gói tĩnh `serve@14.2.8` qua `npx`, chỉ mở máy chủ trên `127.0.0.1:5500`. Lần chạy đầu cần kết nối mạng để tải gói; trình duyệt cũng cần mạng để lấy Bootstrap CSS/JS từ CDN.
 
-## Bài 25–29
+## Bài 25–30
 
 - **Bài 25:** Thanh Navbar đổi thành Drawer trên màn hình hẹp, ba thẻ điểm đến có chiều cao ảnh đồng nhất.
 - **Bài 26:** Biểu mẫu CLB kiểm tra tên, mã sinh viên và email; khi hợp lệ sẽ hiện thông báo, nút nhập lại khôi phục giá trị ban đầu.
 - **Bài 27:** Ba thẻ điểm đến mở Dialog có nội dung riêng; Accordion chỉ cho phép mở một mục tại một thời điểm. Thời lượng và giá trong Dialog là thông tin minh họa cho giao diện.
 - **Bài 28:** Carousel hỗ trợ nút, phím mũi tên và các chỉ mục; ba Tab đổi phần giới thiệu, lịch trình và chi phí.
 - **Bài 29:** Bảng có năm dòng dữ liệu mẫu và cuộn ngang riêng trên màn hình hẹp. Các liên kết phân trang cập nhật trang được chọn và trạng thái nút trước/sau; do chỉ có một trang dữ liệu mẫu, chúng chưa tải thêm danh sách sinh viên.
+- **Bài 30:** Dashboard có sidebar điều hướng, bốn thẻ chỉ số, progress bars và danh sách tiến độ chương. Nút thêm bài tập mở hộp thoại minh họa; dữ liệu không được lưu.
 
 ## Ảnh giao diện
 
@@ -92,3 +94,9 @@ Lệnh `serve` sử dụng gói tĩnh `serve@14.2.8` qua `npx`, chỉ mở máy 
 | Desktop | Mobile |
 | --- | --- |
 | ![Bài 29 trên desktop](docs/screenshots/ex29-desktop.png) | ![Bài 29 trên mobile](docs/screenshots/ex29-mobile.png) |
+
+### Bài 30 — Admin Dashboard
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Bài 30 trên desktop](docs/screenshots/ex30-desktop.png) | ![Bài 30 trên mobile](docs/screenshots/ex30-mobile.png) |
